@@ -4,8 +4,8 @@ import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
-import { deviceRunSearchSchema, type DeviceRunSearch } from "../models/device-run-search.js";
-import { outputRunSearchSchema, type OutputRunSearch } from "../models/output-run-search.js";
+import { deviceSchema, type Device } from "../models/device.js";
+import { outputSchema, type Output } from "../models/output.js";
 import type { Servers } from "../servers.js";
 
 export class Search {
@@ -20,7 +20,7 @@ export class Search {
   }
 
   /**
-   * getSearch
+   * Retrieve a previously submitted asynchronous search
    *
    * @remarks
    * Retrieves the JSON results for an asynchronous search by its `search_id`. The `search_id` is
@@ -57,7 +57,7 @@ export class Search {
   }
 
   /**
-   * runSearch
+   * Run a search across a supported engine
    *
    * @remarks
    * Runs a real-time search against the engine specified by the `engine` query parameter. Supports
@@ -90,10 +90,10 @@ export class Search {
           { name: "location", value: request.location, schema: s.optional(s.string()) },
           { name: "gl", value: request.gl, schema: s.optional(s.string()) },
           { name: "hl", value: request.hl, schema: s.optional(s.string()) },
-          { name: "device", value: request.device, schema: s.optional(s.lazy(() => deviceRunSearchSchema)) },
+          { name: "device", value: request.device, schema: s.optional(s.lazy(() => deviceSchema)) },
           { name: "no_cache", value: request.noCache, schema: s.optional(s.boolean()) },
           { name: "async", value: request.async, schema: s.optional(s.boolean()) },
-          { name: "output", value: request.output, schema: s.optional(s.lazy(() => outputRunSearchSchema)) },
+          { name: "output", value: request.output, schema: s.optional(s.lazy(() => outputSchema)) },
         ],
         headers: [],
         body: { kind: "empty" },
@@ -129,12 +129,12 @@ export namespace Search {
     /** Two-letter language code. */
     hl?: string;
     /** Device type to emulate. */
-    device?: DeviceRunSearch;
+    device?: Device;
     /** Force fresh (uncached) results. */
     noCache?: boolean;
     /** Submit asynchronously and retrieve results later. */
     async?: boolean;
     /** Response format. */
-    output?: OutputRunSearch;
+    output?: Output;
   };
 }

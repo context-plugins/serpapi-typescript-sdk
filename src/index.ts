@@ -9,9 +9,7 @@ export { Search } from "./resources/search.js";
 export { errorSchema, type Error } from "./models/error.js";
 export { errorErrorSchema, type ErrorError } from "./models/error-error.js";
 export { Device, deviceSchema } from "./models/device.js";
-export { DeviceRunSearch, deviceRunSearchSchema } from "./models/device-run-search.js";
 export { Output, outputSchema } from "./models/output.js";
-export { OutputRunSearch, outputRunSearchSchema } from "./models/output-run-search.js";
 
 export {
   CoreError as SerpapiError,

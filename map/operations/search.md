@@ -41,13 +41,13 @@ Accessor: `client.search` · Source: `src/resources/search.ts` · 2 operations �
 | `location` | `query` | — | `string` | no |
 | `gl` | `query` | — | `string` | no |
 | `hl` | `query` | — | `string` | no |
-| `device` | `query` | — | `DeviceRunSearch` | no |
+| `device` | `query` | — | `Device` | no |
 | `noCache` | `query` | `no_cache` | `boolean` | no |
 | `async` | `query` | — | `boolean` | no |
-| `output` | `query` | — | `OutputRunSearch` | no |
+| `output` | `query` | — | `Output` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `DeviceRunSearch` | `deviceRunSearchSchema` | `src/models/device-run-search.ts` |
-| `OutputRunSearch` | `outputRunSearchSchema` | `src/models/output-run-search.ts` |
+| `Device` | `deviceSchema` | `src/models/device.ts` |
+| `Output` | `outputSchema` | `src/models/output.ts` |
 

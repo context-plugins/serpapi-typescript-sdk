@@ -18,7 +18,7 @@ export class Account {
   }
 
   /**
-   * getAccount
+   * Retrieve account information
    *
    * @remarks
    * Returns information about the SerpApi account associated with the API key.

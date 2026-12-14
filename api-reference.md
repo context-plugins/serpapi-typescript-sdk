@@ -239,10 +239,10 @@ if (result.ok) {
 | <code>location?</code> | <code>string</code> | Geographic origin for the search. |
 | <code>gl?</code> | <code>string</code> | Two-letter country code. |
 | <code>hl?</code> | <code>string</code> | Two-letter language code. |
-| <code>device?</code> | <code>[DeviceRunSearch](src/models/device-run-search.ts)</code> | Device type to emulate. |
+| <code>device?</code> | <code>[Device](src/models/device.ts)</code> | Device type to emulate. |
 | <code>noCache?</code> | <code>boolean</code> | Force fresh (uncached) results. |
 | <code>async?</code> | <code>boolean</code> | Submit asynchronously and retrieve results later. |
-| <code>output?</code> | <code>[OutputRunSearch](src/models/output-run-search.ts)</code> | Response format. |
+| <code>output?</code> | <code>[Output](src/models/output.ts)</code> | Response format. |
 
 </dd>
 </dl>
